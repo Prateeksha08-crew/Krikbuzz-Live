@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import { WebSocketServer } from 'ws';
 import { all, get, run, balls, lastBall } from './db.js';
 import { bowl, openOver } from './match.js';
-import { answer, isAbusive } from './ai.js';
+import { answer, isAbusive, viewers } from './ai.js';
 
 const SECRET = process.env.SECRET || crypto.randomBytes(32).toString('hex');
 const sign = s => crypto.createHmac('sha256', SECRET).update(s).digest('base64url');
@@ -89,6 +89,7 @@ app.post('/api/matches/:id/simulate', auth, (req, res) =>
 
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: '/ws' });
+viewers.count = () => wss.clients.size;
 function broadcast(msg) {
   const data = JSON.stringify(msg);
   for (const ws of wss.clients) if (ws.readyState === 1) ws.send(data);
