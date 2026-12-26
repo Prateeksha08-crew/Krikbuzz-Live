@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Krikbuzz Live</title>
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Krikbuzz Live</title>
 <style>
 body{margin:0 auto;max-width:560px;padding:0 12px 40px;font:16px/1.5 system-ui,sans-serif;background:#f3f7fb;color:#10233f}
 header{position:sticky;top:0;background:#123a6b;color:#fff;margin:0 -12px;padding:12px}
@@ -47,7 +47,7 @@ function show(b) {
   $('team').textContent = `${b.team}, innings ${b.innings}`;
   $('score').textContent = `${s.runs}/${s.wickets}`;
   $('meta').textContent = `Overs ${Math.floor(s.balls / 6)}.${s.balls % 6}, run rate ${s.balls ? (s.runs * 6 / s.balls).toFixed(2) : '–'}`;
-  const li = document.createElement('li'); li.id = 'b' + b.seq; li.textContent = `${b.over}.${b.ball} ${b.commentary}`;
+  const li = document.createElement('li'); li.id = 'b' + b.seq; li.textContent = `${b.over - 1}.${b.ball} ${b.commentary}`;
   $('feed').prepend(li); if ($('feed').children.length > 60) $('feed').lastChild.remove();
 }
 function connect() {
